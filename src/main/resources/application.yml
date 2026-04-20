@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: java-spring-metrics
+
+server:
+  port: 8080
+
+management:
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  endpoints:
+    web:
+      exposure:
+        include: health,info
